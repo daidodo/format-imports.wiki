@@ -32,7 +32,7 @@ For it to work, you need to ensure that:
 
 The options of ESLint rules might conflict with user configurations from the extension. In this case, ESLint rules will win to avoid lint errors.
 
-Here is how ESLint rule options are translated to [JS/TS Import/Export Sorter](https://marketplace.visualstudio.com/items?itemName=dozerg.tsimportsorter) [Configurations](https://github.com/daidodo/format-imports/blob/main/docs/interfaces/configuration.md).
+Here is how ESLint rule options are translated to [Configurations](../blob/main/docs/interfaces/configuration.md).
 
 ## sort-imports
 
