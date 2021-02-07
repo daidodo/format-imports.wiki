@@ -1,0 +1,281 @@
+# ESLint Compatibility
+
+## Table of contents
+
+<!--Updated via `gh-md-toc --insert ./ESLint-Compatibility.md`-->
+<!--ts-->
+
+- [Introduction](#introduction)
+- [sort-imports](#sort-imports)
+  - [ignoreDeclarationSort and ignoreMemberSort](#ignoredeclarationsort-and-ignoremembersort)
+  - [allowSeparatedGroups and memberSyntaxSortOrder](#allowseparatedgroups-and-membersyntaxsortorder)
+  - [ignoreCase](#ignorecase)
+- [import/newline-after-import](#importnewline-after-import)
+- [import/no-useless-path-segments](#importno-useless-path-segments)
+- [Limitations](#limitations)
+
+<!--te-->
+
+## Introduction
+
+Currently, the supported rules are:
+
+- [sort-imports](https://eslint.org/docs/rules/sort-imports)
+- [import/newline-after-import](https://github.com/benmosher/eslint-plugin-import/blob/master/docs/rules/newline-after-import.md)
+- [import/no-useless-path-segments](https://github.com/benmosher/eslint-plugin-import/blob/master/docs/rules/no-useless-path-segments.md)
+
+For it to work, you need to ensure that:
+
+- ESLint is installed and properly configured.
+- The file to format is not ignored/excluded by ESLint or the extension.
+- The ESLint rules are in effect, i.e. either `"warn"` or `"error"` level.
+
+The options of ESLint rules might conflict with user configurations from the extension. In this case, ESLint rules will win to avoid lint errors.
+
+Here is how ESLint rule options are translated to [JS/TS Import/Export Sorter](https://marketplace.visualstudio.com/items?itemName=dozerg.tsimportsorter) [Configurations](https://github.com/daidodo/format-imports/blob/main/docs/interfaces/configuration.md).
+
+## sort-imports
+
+[Rule details](https://eslint.org/docs/rules/sort-imports#rule-details):
+
+> This rule checks all import declarations and verifies that all imports are first sorted by the used member syntax and then alphabetically by the first member or alias name.
+
+### `ignoreDeclarationSort` and `ignoreMemberSort`
+
+If `ignoreDeclarationSort` is `false`, imports will be grouped and sorted based on `allowSeparatedGroups` and `memberSyntaxSortOrder` options. The groups and sub-groups config from [JS/TS Import/Export Sorter](https://marketplace.visualstudio.com/items?itemName=dozerg.tsimportsorter) might be disregarded in some situations as described in the next section.
+
+If either `ignoreMemberSort` or `ignoreDeclarationSort` is `false`, binding names within an import will be sorted complying to ESLint and based on `ignoreCase`, which means the global `sortRules.names` and all groups' `sort.names` from [JS/TS Import/Export Sorter](https://marketplace.visualstudio.com/items?itemName=dozerg.tsimportsorter) will be disregarded.
+
+If both `ignoreMemberSort` and `ignoreDeclarationSort` are `true`, no changes to [JS/TS Import/Export Sorter](https://marketplace.visualstudio.com/items?itemName=dozerg.tsimportsorter) config.
+
+### `allowSeparatedGroups` and `memberSyntaxSortOrder`
+
+If `allowSeparatedGroups` is `false`, all imports will be grouped by `memberSyntaxSortOrder` instead of `groupRules` from [JS/TS Import/Export Sorter](https://marketplace.visualstudio.com/items?itemName=dozerg.tsimportsorter), and then sorted by the first binding names or alias regardless of `sortImportsBy` from [JS/TS Import/Export Sorter](https://marketplace.visualstudio.com/items?itemName=dozerg.tsimportsorter).
+
+For example,
+
+_import-sorter.json_:
+
+```json
+{
+  "groupRules": ["^a", "^b"]
+}
+```
+
+Without ESLint sort-imports rules, imports would be formatted as follows:
+
+```ts
+// Group "^a"
+import A from "a";
+import { B, C } from "ab";
+
+// Group "^b"
+import { D, E } from "b";
+```
+
+When configuring ESLint with:
+
+_.eslintrc.json_:
+
+```json
+{
+  "rules": {
+    "sort-imports": [
+      "warn",
+      {
+        "allowSeparatedGroups": false,
+        "memberSyntaxSortOrder": ["none", "all", "multiple", "single"]
+      }
+    ]
+  }
+}
+```
+
+The result would be:
+
+```ts
+// Group "multiple"
+import { B, C } from "ab";
+import { D, E } from "b";
+
+// Group "single"
+import A from "a";
+```
+
+If `allowSeparatedGroups` is `true`, imports will still be grouped by `groupRules` from [JS/TS Import/Export Sorter](https://marketplace.visualstudio.com/items?itemName=dozerg.tsimportsorter), but sub-grouped by `memberSyntaxSortOrder` instead of `subGroups` , and then sorted by the first binding names or alias regardless of `sortImportsBy` from [JS/TS Import/Export Sorter](https://marketplace.visualstudio.com/items?itemName=dozerg.tsimportsorter).
+
+For example,
+
+_import-sorter.json_:
+
+```json
+{
+  "groupRules": [["^a", "^b"]]
+}
+```
+
+Without ESLint sort-import rules, imports would be formatted as:
+
+```ts
+// Group ["^a", "^b"]
+import A from "a"; // Sub-group "^a"
+import { B, C } from "ab";
+import { D, E } from "b"; // Sub-group "^b"
+```
+
+When configuring ESLint with:
+
+_.eslintrc.json_:
+
+```json
+{
+  "rules": {
+    "sort-imports": [
+      "warn",
+      {
+        "allowSeparatedGroups": true,
+        "memberSyntaxSortOrder": ["none", "all", "multiple", "single"]
+      }
+    ]
+  }
+}
+```
+
+The result would be:
+
+```ts
+// Group ["^a", "^b"]
+import { B, C } from "ab"; // Sub-group "multiple"
+import { D, E } from "b";
+import A from "a"; // Sub-group "single"
+```
+
+#### `memberSyntaxSortOrder` Translation
+
+The translation from a `memberSyntaxSortOrder` item to a [JS/TS Import/Export Sorter](https://marketplace.visualstudio.com/items?itemName=dozerg.tsimportsorter) group/sub-group is as follows:
+
+- `"none"` to `{"flags": "scripts"}`, which accepts all script imports;
+- `"all"` to `{"flags": "namespace"}`, which accepts all namespace imports;
+- `"multiple"` to `{"flags": "multiple"}`, which accepts all imports with multiple names, e.g.:
+
+  ```ts
+  import { A, B } from "a";
+  import C, { D } from "b";
+  import E, * as F from "c";
+  ```
+
+- `"single"` to `{"flags": "single"}`, which accepts all imports with single name, e.g.:
+
+  ```ts
+  import A from "a";
+  import { B } from "b";
+  ```
+
+### `ignoreCase`
+
+If `false`, the global `sortRules.names` and all groups' `sort.names` will be replaced with `["AZ", "_", "az"]`.
+
+If `true`, the global `sortRules.names` and all groups' `sort.names` will be replaced with `["_", "aA"]`.
+
+For example,
+
+_import-sorter.json_:
+
+```json
+{
+  "sortRules": {
+    "names": ["az", "_", "AZ"]
+  }
+}
+```
+
+```ts
+// "sort-imports": "off"
+import { a, _, A } from "x";
+
+// "sort-imports": ["warn", { "ignoreCase": false }]
+import { A, _, a } from "x";
+
+// "sort-imports": ["warn", { "ignoreCase": true }]
+import { _, a, A } from "x";
+```
+
+## import/newline-after-import
+
+[Rule details](https://github.com/benmosher/eslint-plugin-import/blob/master/docs/rules/newline-after-import.md):
+
+> Enforces having one or more empty lines after the last top-level import statement or require call.
+
+If enabled, the empty lines after the last import statement will be defined by its `count` option instead of `emptyLinesAfterAllImports` from [JS/TS Import/Export Sorter](https://marketplace.visualstudio.com/items?itemName=dozerg.tsimportsorter).
+
+For example,
+
+_import-sorter.json_:
+
+```json
+{
+  "emptyLinesAfterAllImports": 1
+}
+```
+
+```ts
+// "import/newline-after-import": "off"
+import A from "a";
+
+const a = new A();
+
+// "import/newline-after-import": ["error", { "count": 2 }]
+import A from "a";
+
+
+const a = new A();
+```
+
+## import/no-useless-path-segments
+
+[Rule details](https://github.com/benmosher/eslint-plugin-import/blob/master/docs/rules/no-useless-path-segments.md):
+
+> Use this rule to prevent unnecessary path segments in import and require statements.
+
+When enabled, useless ending slash (`/`) will be removed when normalizing import and export paths, regardless of `removeLastSlashInPath` from [JS/TS Import/Export Sorter](https://marketplace.visualstudio.com/items?itemName=dozerg.tsimportsorter).
+
+If [noUselessIndex](https://github.com/benmosher/eslint-plugin-import/blob/master/docs/rules/no-useless-path-segments.md#nouselessindex) is set to `true`, useless ending `index` (and `index.js[x]/ts[x]`) will also be removed, regardless of `removeLastIndexInPath` from [JS/TS Import/Export Sorter](https://marketplace.visualstudio.com/items?itemName=dozerg.tsimportsorter).
+
+For example:
+
+_import-sorter.json_:
+
+```json
+{
+  "removeLastSlashInPath": false,
+  "removeLastIndexInPath": false
+}
+```
+
+```ts
+// "import/no-useless-path-segments": "off"
+import "a/b/";
+import A from "./";
+import B from "../";
+import { C } from "./c/index";
+
+// "import/no-useless-path-segments": ["error", { "noUselessIndex": false }]
+import "a/b";
+import A from ".";
+import B from "..";
+import { C } from "./c/index";
+
+// "import/no-useless-path-segments": ["error", { "noUselessIndex": true }]
+import "a/b";
+import A from ".";
+import B from "..";
+import { C } from "./c";
+```
+
+_Notes_:
+
+- CommonJS imports are NOT supported regardless of [commonjs](https://github.com/benmosher/eslint-plugin-import/blob/master/docs/rules/no-useless-path-segments.md#commonjs) option.
+
+## Limitations
+
+Currently, the inline [ESLint disable/enable comments](https://eslint.org/docs/user-guide/configuring#disabling-rules-with-inline-comments) are not recognized by [JS/TS Import/Export Sorter](https://marketplace.visualstudio.com/items?itemName=dozerg.tsimportsorter), while [ignored files and directories](https://eslint.org/docs/user-guide/configuring#ignoring-files-and-directories) are properly handled.
