@@ -32,7 +32,7 @@ For it to work, you need to ensure that:
 
 The options of ESLint rules might conflict with user configurations from the extension. In this case, ESLint rules will win to avoid lint errors.
 
-Here is how ESLint rule options are translated to [Configurations](../blob/main/docs/interfaces/configuration.md).
+Here is how ESLint rule options are translated to [Configuration](../blob/main/docs/interfaces/configuration.md).
 
 ## sort-imports
 
@@ -42,15 +42,15 @@ Here is how ESLint rule options are translated to [Configurations](../blob/main/
 
 ### `ignoreDeclarationSort` and `ignoreMemberSort`
 
-If `ignoreDeclarationSort` is `false`, imports will be grouped and sorted based on `allowSeparatedGroups` and `memberSyntaxSortOrder` options. The groups and sub-groups config from [JS/TS Import/Export Sorter](https://marketplace.visualstudio.com/items?itemName=dozerg.tsimportsorter) might be disregarded in some situations as described in the next section.
+If `ignoreDeclarationSort` is `false`, imports will be grouped and sorted based on `allowSeparatedGroups` and `memberSyntaxSortOrder` options. The groups and sub-groups config from _import-sorter.json_ or other configs might be disregarded in some situations as described in the next section.
 
-If either `ignoreMemberSort` or `ignoreDeclarationSort` is `false`, binding names within an import will be sorted complying to ESLint and based on `ignoreCase`, which means the global `sortRules.names` and all groups' `sort.names` from [JS/TS Import/Export Sorter](https://marketplace.visualstudio.com/items?itemName=dozerg.tsimportsorter) will be disregarded.
+If either `ignoreMemberSort` or `ignoreDeclarationSort` is `false`, binding names within an import will be sorted complying to ESLint and based on `ignoreCase`, which means the global `sortRules.names` and all groups' `sort.names` from _import-sorter.json_ or other configs will be disregarded.
 
-If both `ignoreMemberSort` and `ignoreDeclarationSort` are `true`, no changes to [JS/TS Import/Export Sorter](https://marketplace.visualstudio.com/items?itemName=dozerg.tsimportsorter) config.
+If both `ignoreMemberSort` and `ignoreDeclarationSort` are `true`, no changes to _import-sorter.json_ or other configs.
 
 ### `allowSeparatedGroups` and `memberSyntaxSortOrder`
 
-If `allowSeparatedGroups` is `false`, all imports will be grouped by `memberSyntaxSortOrder` instead of `groupRules` from [JS/TS Import/Export Sorter](https://marketplace.visualstudio.com/items?itemName=dozerg.tsimportsorter), and then sorted by the first binding names or alias regardless of `sortImportsBy` from [JS/TS Import/Export Sorter](https://marketplace.visualstudio.com/items?itemName=dozerg.tsimportsorter).
+If `allowSeparatedGroups` is `false`, all imports will be grouped by `memberSyntaxSortOrder` instead of `groupRules` from _import-sorter.json_ or other configs, and then sorted by the first binding names or alias regardless of `sortImportsBy` from _import-sorter.json_ or other configs.
 
 For example,
 
@@ -102,7 +102,7 @@ import { D, E } from "b";
 import A from "a";
 ```
 
-If `allowSeparatedGroups` is `true`, imports will still be grouped by `groupRules` from [JS/TS Import/Export Sorter](https://marketplace.visualstudio.com/items?itemName=dozerg.tsimportsorter), but sub-grouped by `memberSyntaxSortOrder` instead of `subGroups` , and then sorted by the first binding names or alias regardless of `sortImportsBy` from [JS/TS Import/Export Sorter](https://marketplace.visualstudio.com/items?itemName=dozerg.tsimportsorter).
+If `allowSeparatedGroups` is `true`, imports will still be grouped by `groupRules` from _import-sorter.json_ or other configs, but sub-grouped by `memberSyntaxSortOrder` instead of `subGroups` , and then sorted by the first binding names or alias regardless of `sortImportsBy` from _import-sorter.json_ or other configs.
 
 For example,
 
@@ -152,7 +152,7 @@ import A from "a"; // Sub-group "single"
 
 #### `memberSyntaxSortOrder` Translation
 
-The translation from a `memberSyntaxSortOrder` item to a [JS/TS Import/Export Sorter](https://marketplace.visualstudio.com/items?itemName=dozerg.tsimportsorter) group/sub-group is as follows:
+The translation from a `memberSyntaxSortOrder` item to a group/sub-group is as follows:
 
 - `"none"` to `{"flags": "scripts"}`, which accepts all script imports;
 - `"all"` to `{"flags": "namespace"}`, which accepts all namespace imports;
@@ -206,7 +206,7 @@ import { _, a, A } from "x";
 
 > Enforces having one or more empty lines after the last top-level import statement or require call.
 
-If enabled, the empty lines after the last import statement will be defined by its `count` option instead of `emptyLinesAfterAllImports` from [JS/TS Import/Export Sorter](https://marketplace.visualstudio.com/items?itemName=dozerg.tsimportsorter).
+If enabled, the empty lines after the last import statement will be defined by its `count` option instead of `emptyLinesAfterAllImports` from _import-sorter.json_ or other configs.
 
 For example,
 
@@ -237,9 +237,9 @@ const a = new A();
 
 > Use this rule to prevent unnecessary path segments in import and require statements.
 
-When enabled, useless ending slash (`/`) will be removed when normalizing import and export paths, regardless of `removeLastSlashInPath` from [JS/TS Import/Export Sorter](https://marketplace.visualstudio.com/items?itemName=dozerg.tsimportsorter).
+When enabled, useless ending slash (`/`) will be removed when normalizing import and export paths, regardless of `removeLastSlashInPath` from _import-sorter.json_ or other configs.
 
-If [noUselessIndex](https://github.com/benmosher/eslint-plugin-import/blob/master/docs/rules/no-useless-path-segments.md#nouselessindex) is set to `true`, useless ending `index` (and `index.js[x]/ts[x]`) will also be removed, regardless of `removeLastIndexInPath` from [JS/TS Import/Export Sorter](https://marketplace.visualstudio.com/items?itemName=dozerg.tsimportsorter).
+If [noUselessIndex](https://github.com/benmosher/eslint-plugin-import/blob/master/docs/rules/no-useless-path-segments.md#nouselessindex) is set to `true`, useless ending `index` (and `index.js[x]/ts[x]`) will also be removed, regardless of `removeLastIndexInPath` from _import-sorter.json_ or other configs.
 
 For example:
 
@@ -278,4 +278,4 @@ _Notes_:
 
 ## Limitations
 
-Currently, the inline [ESLint disable/enable comments](https://eslint.org/docs/user-guide/configuring#disabling-rules-with-inline-comments) are not recognized by [JS/TS Import/Export Sorter](https://marketplace.visualstudio.com/items?itemName=dozerg.tsimportsorter), while [ignored files and directories](https://eslint.org/docs/user-guide/configuring#ignoring-files-and-directories) are properly handled.
+Currently, the inline [ESLint disable/enable comments](https://eslint.org/docs/user-guide/configuring#disabling-rules-with-inline-comments) are not recognized, while [ignored files and directories](https://eslint.org/docs/user-guide/configuring#ignoring-files-and-directories) are properly handled.

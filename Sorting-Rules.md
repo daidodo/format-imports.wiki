@@ -38,7 +38,7 @@ interface SortRules {
 
 _Note:_
 
-- _The order between groups or sub-groups are defined in `groupRules`. ([Wiki](https://github.com/daidodo/tsimportsorter/wiki/Grouping-Rules))_
+- _The order between groups or sub-groups are defined in `groupRules`. ([Wiki](Grouping-Rules))_
 - _Script imports will NOT be sorted regardless of `SortRules`._
 
 You can define global sorting rules for all groups and exports in `sortRules`:

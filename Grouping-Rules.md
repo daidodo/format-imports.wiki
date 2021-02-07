@@ -1,6 +1,6 @@
 # Grouping Rules
 
-JS/TS Import/Export Sorter can put imports into different groups separated by empty lines (configurable), based on the rules defined in `groupRules`.
+`format-imports` can sort imports into different groups separated by empty lines (configurable), based on the rules defined in `groupRules`.
 
 ## Table of Content
 
@@ -106,7 +106,7 @@ _Notes:_
 
 ### `sort`
 
-Can be [SortRules](https://github.com/daidodo/tsimportsorter/wiki/Sorting-Rules), `"none"` or `undefined`.
+Can be [SortRules](Sorting-Rules), `"none"` or `undefined`.
 
 This defines the sorting rules for import paths and names within the group.
 
