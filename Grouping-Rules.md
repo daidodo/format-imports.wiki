@@ -1,6 +1,6 @@
 # Grouping Rules
 
-`format-imports` can sort imports into different groups separated by empty lines (configurable), based on the rules defined in `groupRules`.
+You can sort imports into different groups separated by empty lines (configurable), based on the rules defined in `groupRules`.
 
 ## Table of Content
 
