@@ -5,18 +5,23 @@
 <!--Updated via `gh-md-toc --insert ./ESLint-Compatibility.md`-->
 <!--ts-->
 
-- [Introduction](#introduction)
-- [sort-imports](#sort-imports)
-  - [ignoreDeclarationSort and ignoreMemberSort](#ignoredeclarationsort-and-ignoremembersort)
-  - [allowSeparatedGroups and memberSyntaxSortOrder](#allowseparatedgroups-and-membersyntaxsortorder)
-  - [ignoreCase](#ignorecase)
-- [import/newline-after-import](#importnewline-after-import)
-- [import/no-useless-path-segments](#importno-useless-path-segments)
-- [Limitations](#limitations)
+- [ESLint Compatibility](#eslint-compatibility)
+  - [Table of contents](#table-of-contents)
+  - [Introduction](#introduction)
+  - [sort-imports](#sort-imports)
+    - [`ignoreDeclarationSort` and `ignoreMemberSort`](#ignoredeclarationsort-and-ignoremembersort)
+    - [`allowSeparatedGroups` and `memberSyntaxSortOrder`](#allowseparatedgroups-and-membersyntaxsortorder)
+      - [`memberSyntaxSortOrder` Translation](#membersyntaxsortorder-translation)
+    - [`ignoreCase`](#ignorecase)
+  - [import/newline-after-import](#importnewline-after-import)
+  - [import/no-useless-path-segments](#importno-useless-path-segments)
+  - [Limitations](#limitations)
 
 <!--te-->
 
 ## Introduction
+
+When formatting a source file, [formatSourceFromFile](../blob/main/docs/README.md#formatsourcefromfile) will try to search for [ESLint config](https://eslint.org/docs/user-guide/configuring/) and automatically adjust the result to follow the rules. This is done by translating relevant rules and merging them into [Configuration](../blob/main/docs/interfaces/configuration.md) provided in parameters.
 
 Currently, the supported rules are:
 
@@ -27,10 +32,12 @@ Currently, the supported rules are:
 For it to work, you need to ensure that:
 
 - ESLint is installed and properly configured.
-- The file to format is not ignored/excluded by ESLint or the extension.
+- The file to format is not ignored/excluded by ESLint or [Configuration](../blob/main/docs/interfaces/configuration.md) provided in parameters.
 - The ESLint rules are in effect, i.e. either `"warn"` or `"error"` level.
 
-The options of ESLint rules might conflict with user configurations from the extension. In this case, ESLint rules will win to avoid lint errors.
+_Note: It's ok that ESLint is not found so this feature is off without any impact._
+
+The ESLint rules might conflict with [Configuration](../blob/main/docs/interfaces/configuration.md) provided in parameters. In this case, ESLint rules will win to avoid lint errors.
 
 Here is how ESLint rule options are translated to [Configuration](../blob/main/docs/interfaces/configuration.md).
 
