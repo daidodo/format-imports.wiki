@@ -21,7 +21,7 @@
 
 ## Introduction
 
-When formatting a source file, [formatSourceFromFile](../blob/main/docs/README.md#formatsourcefromfile) will try to search for [ESLint config](https://eslint.org/docs/user-guide/configuring/) and automatically adjust the result to follow the rules. This is done by translating relevant rules and merging them into [Configuration](../blob/main/docs/interfaces/configuration.md) provided in parameters.
+When formatting a source file, [formatSourceFromFile](../blob/main/docs/README.md#formatsourcefromfile) will try to search for [ESLint config](https://eslint.org/docs/user-guide/configuring/) and automatically adjust the result to follow the rules. This is done by translating relevant rules and merging them into the base [Configuration](../blob/main/docs/interfaces/configuration.md) provided in parameters.
 
 Currently, the supported rules are:
 
@@ -32,14 +32,14 @@ Currently, the supported rules are:
 For it to work, you need to ensure that:
 
 - ESLint is installed and properly configured.
-- The file to format is not ignored/excluded by ESLint or [Configuration](../blob/main/docs/interfaces/configuration.md) provided in parameters.
+- The file to format is not ignored/excluded by ESLint or the base [Configuration](../blob/main/docs/interfaces/configuration.md) provided in parameters.
 - The ESLint rules are in effect, i.e. either `"warn"` or `"error"` level.
 
 _Note: It's ok that ESLint is not found so this feature is off without any impact._
 
-The ESLint rules might conflict with [Configuration](../blob/main/docs/interfaces/configuration.md) provided in parameters. In this case, ESLint rules will win to avoid lint errors.
+The ESLint rules might conflict with the base [Configuration](../blob/main/docs/interfaces/configuration.md). In this case, ESLint rules will win to avoid lint errors.
 
-Here is how ESLint rule options are translated to [Configuration](../blob/main/docs/interfaces/configuration.md).
+Here is how ESLint rule options are translated and merged to [Configuration](../blob/main/docs/interfaces/configuration.md).
 
 ## sort-imports
 
@@ -49,15 +49,15 @@ Here is how ESLint rule options are translated to [Configuration](../blob/main/d
 
 ### `ignoreDeclarationSort` and `ignoreMemberSort`
 
-If `ignoreDeclarationSort` is `false`, imports will be grouped and sorted based on `allowSeparatedGroups` and `memberSyntaxSortOrder` options. The groups and sub-groups config from _import-sorter.json_ or other configs might be disregarded in some situations as described in the next section.
+If `ignoreDeclarationSort` is `false`, imports will be grouped and sorted based on `allowSeparatedGroups` and `memberSyntaxSortOrder` options. The groups and sub-groups from the base [Configuration](../blob/main/docs/interfaces/configuration.md) might be disregarded in some situations as described in the next section.
 
-If either `ignoreMemberSort` or `ignoreDeclarationSort` is `false`, binding names within an import will be sorted complying to ESLint and based on `ignoreCase`, which means the global `sortRules.names` and all groups' `sort.names` from _import-sorter.json_ or other configs will be disregarded.
+If either `ignoreMemberSort` or `ignoreDeclarationSort` is `false`, binding names within an import will be sorted complying to ESLint and based on `ignoreCase`, which means the global `sortRules.names` and all groups' `sort.names` from the base [Configuration](../blob/main/docs/interfaces/configuration.md) will be disregarded.
 
-If both `ignoreMemberSort` and `ignoreDeclarationSort` are `true`, no changes to _import-sorter.json_ or other configs.
+If both `ignoreMemberSort` and `ignoreDeclarationSort` are `true`, no changes to the base [Configuration](../blob/main/docs/interfaces/configuration.md).
 
 ### `allowSeparatedGroups` and `memberSyntaxSortOrder`
 
-If `allowSeparatedGroups` is `false`, all imports will be grouped by `memberSyntaxSortOrder` instead of `groupRules` from _import-sorter.json_ or other configs, and then sorted by the first binding names or alias regardless of `sortImportsBy` from _import-sorter.json_ or other configs.
+If `allowSeparatedGroups` is `false`, all imports will be grouped by `memberSyntaxSortOrder` instead of `groupRules` from the base [Configuration](../blob/main/docs/interfaces/configuration.md), and then sorted by the first binding names or alias regardless of `sortImportsBy` from the base [Configuration](../blob/main/docs/interfaces/configuration.md).
 
 For example,
 
@@ -109,7 +109,7 @@ import { D, E } from "b";
 import A from "a";
 ```
 
-If `allowSeparatedGroups` is `true`, imports will still be grouped by `groupRules` from _import-sorter.json_ or other configs, but sub-grouped by `memberSyntaxSortOrder` instead of `subGroups` , and then sorted by the first binding names or alias regardless of `sortImportsBy` from _import-sorter.json_ or other configs.
+If `allowSeparatedGroups` is `true`, imports will still be grouped by `groupRules` from the base [Configuration](../blob/main/docs/interfaces/configuration.md), but sub-grouped by `memberSyntaxSortOrder` instead of `subGroups` , and then sorted by the first binding names or alias regardless of `sortImportsBy` from the base [Configuration](../blob/main/docs/interfaces/configuration.md).
 
 For example,
 
@@ -213,7 +213,7 @@ import { _, a, A } from "x";
 
 > Enforces having one or more empty lines after the last top-level import statement or require call.
 
-If enabled, the empty lines after the last import statement will be defined by its `count` option instead of `emptyLinesAfterAllImports` from _import-sorter.json_ or other configs.
+If enabled, the number of empty lines after the last import declaration will be defined by its `count` option instead of `emptyLinesAfterAllImports` from the base [Configuration](../blob/main/docs/interfaces/configuration.md).
 
 For example,
 
@@ -231,6 +231,7 @@ import A from "a";
 
 const a = new A();
 
+
 // "import/newline-after-import": ["error", { "count": 2 }]
 import A from "a";
 
@@ -244,9 +245,9 @@ const a = new A();
 
 > Use this rule to prevent unnecessary path segments in import and require statements.
 
-When enabled, useless ending slash (`/`) will be removed when normalizing import and export paths, regardless of `removeLastSlashInPath` from _import-sorter.json_ or other configs.
+When enabled, useless ending slash (`/`) will be removed when normalizing import and export paths, regardless of `removeLastSlashInPath` from the base [Configuration](../blob/main/docs/interfaces/configuration.md).
 
-If [noUselessIndex](https://github.com/benmosher/eslint-plugin-import/blob/master/docs/rules/no-useless-path-segments.md#nouselessindex) is set to `true`, useless ending `index` (and `index.js[x]/ts[x]`) will also be removed, regardless of `removeLastIndexInPath` from _import-sorter.json_ or other configs.
+If [noUselessIndex](https://github.com/benmosher/eslint-plugin-import/blob/master/docs/rules/no-useless-path-segments.md#nouselessindex) is set to `true`, useless ending `index` (and `index.js[x]/ts[x]`) will also be removed, regardless of `removeLastIndexInPath` from the base [Configuration](../blob/main/docs/interfaces/configuration.md).
 
 For example:
 
@@ -281,7 +282,7 @@ import { C } from "./c";
 
 _Notes_:
 
-- CommonJS imports are NOT supported regardless of [commonjs](https://github.com/benmosher/eslint-plugin-import/blob/master/docs/rules/no-useless-path-segments.md#commonjs) option.
+- _CommonJS imports are NOT supported regardless of [commonjs](https://github.com/benmosher/eslint-plugin-import/blob/master/docs/rules/no-useless-path-segments.md#commonjs) option._
 
 ## Limitations
 
