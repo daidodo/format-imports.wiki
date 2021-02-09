@@ -1,23 +1,16 @@
-# ESLint Compatibility
+# ESLint Compatibility <!-- omit in toc -->
 
-## Table of contents
+## Table of contents <!-- omit in toc -->
 
-<!--Updated via `gh-md-toc --insert ./ESLint-Compatibility.md`-->
-<!--ts-->
-
-- [ESLint Compatibility](#eslint-compatibility)
-  - [Table of contents](#table-of-contents)
-  - [Introduction](#introduction)
-  - [sort-imports](#sort-imports)
-    - [`ignoreDeclarationSort` and `ignoreMemberSort`](#ignoredeclarationsort-and-ignoremembersort)
-    - [`allowSeparatedGroups` and `memberSyntaxSortOrder`](#allowseparatedgroups-and-membersyntaxsortorder)
-      - [`memberSyntaxSortOrder` Translation](#membersyntaxsortorder-translation)
-    - [`ignoreCase`](#ignorecase)
-  - [import/newline-after-import](#importnewline-after-import)
-  - [import/no-useless-path-segments](#importno-useless-path-segments)
-  - [Limitations](#limitations)
-
-<!--te-->
+- [Introduction](#introduction)
+- [sort-imports](#sort-imports)
+  - [`ignoreDeclarationSort` and `ignoreMemberSort`](#ignoredeclarationsort-and-ignoremembersort)
+  - [`allowSeparatedGroups` and `memberSyntaxSortOrder`](#allowseparatedgroups-and-membersyntaxsortorder)
+    - [`memberSyntaxSortOrder` Translation](#membersyntaxsortorder-translation)
+  - [`ignoreCase`](#ignorecase)
+- [import/newline-after-import](#importnewline-after-import)
+- [import/no-useless-path-segments](#importno-useless-path-segments)
+- [Limitations](#limitations)
 
 ## Introduction
 

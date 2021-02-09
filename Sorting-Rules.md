@@ -1,26 +1,21 @@
-# Sorting Rules
+# Sorting Rules <!-- omit in toc -->
 
 You can customize sorting rules for all imports and exports, or imports within a group.
 
-## Table of Content
-
-<!--Updated via `gh-md-toc --insert ./Sorting-Rules.md`-->
-<!--ts-->
+## Table of Content <!-- omit in toc -->
 
 - [Introduction](#introduction)
 - [Sorting Rule](#sorting-rule)
-  - ["none"](#none)
+  - [`"none"`](#none)
   - [Segment](#segment)
   - [Case Sensitivity](#case-sensitivity)
 - [Some Examples](#some-examples)
-  - [["_", "aA"]](#\_-aa)
-  - [["Aa", "_"]](#aa-\_)
-  - [["az", "_", "AZ"]](#az-\_-az)
-  - [["AZ", "_", "az"]](#az-\_-az-1)
+  - [`["_", "aA"]`](#_-aa)
+  - [`["Aa", "_"]`](#aa-_)
+  - [`["az", "_", "AZ"]`](#az-_-az)
+  - [`["AZ", "_", "az"]`](#az-_-az-1)
 - [Incomplete Rules](#incomplete-rules)
 - [Overlapped Rules](#overlapped-rules)
-
-<!--te-->
 
 ## Introduction
 

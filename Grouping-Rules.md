@@ -1,11 +1,8 @@
-# Grouping Rules
+# Grouping Rules <!-- omit in toc -->
 
 You can sort imports into different groups separated by empty lines (configurable), based on the rules defined in `groupRules`.
 
-## Table of Content
-
-<!--Updated via `gh-md-toc --insert ./Grouping-Rules.md`-->
-<!--ts-->
+## Table of Content <!-- omit in toc -->
 
 - [Types of Imports](#types-of-imports)
 - [Grouping Rule](#grouping-rule)
@@ -33,8 +30,6 @@ You can sort imports into different groups separated by empty lines (configurabl
   - [Ex. 10: Fall-back sub-group for scripts](#ex-10-fall-back-sub-group-for-scripts)
   - [Ex. 11: Group with custom sorting rules](#ex-11-group-with-custom-sorting-rules)
 
-<!--te-->
-
 ## Types of Imports
 
 Imports are classified to the following types:
@@ -54,7 +49,7 @@ _Notes:_
 
 A grouping rule consists of the following fields:
 
-### `flags`
+### flags
 
 Can be any of the above import types, or an array of them, or `undefined`.
 
@@ -66,7 +61,7 @@ _Notes:_
 
 - _Script imports will always be in front of other types of imports by default, unless explicitly defined in sub-groups._
 
-### `regex`
+### regex
 
 Can be any string or `undefined`.
 
@@ -74,7 +69,7 @@ This is the regular expression pattern to match import paths to determine if an 
 
 It can be `undefined` if you don't want to repeat all patterns already defined in `subGroups`, i.e. imports matching one of `subGroups` will fall into this group automatically.
 
-### `sortImportsBy`
+### sortImportsBy
 
 Can be `"paths"` or `"names"` or `undefined`.
 
@@ -104,7 +99,7 @@ _Notes:_
 
 - _Script imports will NOT be sorted regardless of `sortImportsBy`._
 
-### `sort`
+### sort
 
 Can be [SortRules](Sorting-Rules), `"none"` or `undefined`.
 
@@ -118,7 +113,7 @@ _Notes:_
 
 - _Script imports will NOT be sorted regardless of `sort` or global `sortRules`._
 
-### `subGroups`
+### subGroups
 
 Can be an array of grouping rules or `undefined`.
 
