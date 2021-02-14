@@ -25,7 +25,7 @@ There is also a preset style compatible with [Prettier](https://prettier.io) for
 
 ## maxLineLength
 
-If a declaration exceeds [maxLineLength](docs/interfaces/configuration.md#maxLineLength) (when it's non-zero), it might be wrapped.
+If a declaration exceeds [maxLineLength](../blob/main/docs/interfaces/configuration.md#maxLineLength) (when it's non-zero), it might be wrapped.
 
 Exceptions are if there is no feasible way to wrap the line, e.g.:
 
@@ -35,11 +35,11 @@ import 'a-veeeeeeeeeery-looooooooooooooong-line';
 
 ## wrappingStyle
 
-[wrappingStyle](docs/interfaces/configuration.md#wrappingStyle) defines numbers of names triggering the line wrapping for imports and exports.
+[wrappingStyle](../blob/main/docs/interfaces/configuration.md#wrappingStyle) defines numbers of names triggering the line wrapping for imports and exports.
 
 ### maxBindingNamesPerLine
 
-For a declaration importing only _binding names_, [maxBindingNamesPerLine](docs/interfaces/wrappingrule.md#maxBindingNamesPerLine) determines how many names are allowed before wrapping.
+For a declaration importing only _binding names_, [maxBindingNamesPerLine](../blob/main/docs/interfaces/wrappingrule.md#maxBindingNamesPerLine) determines how many names are allowed before wrapping.
 
 For example, if you set:
 
@@ -62,7 +62,7 @@ import {
 
 ### maxDefaultAndBindingNamesPerLine
 
-For a declaration importing _default_ and _binding names_, [maxDefaultAndBindingNamesPerLine](docs/interfaces/wrappingrule.md#maxDefaultAndBindingNamesPerLine) determines how many names are allowed before wrapping.
+For a declaration importing _default_ and _binding names_, [maxDefaultAndBindingNamesPerLine](../blob/main/docs/interfaces/wrappingrule.md#maxDefaultAndBindingNamesPerLine) determines how many names are allowed before wrapping.
 
 For example, if you set:
 
@@ -84,7 +84,7 @@ import D, {
 
 ### maxExportNamesPerLine
 
-For `export` and `export from` declarations, [maxExportNamesPerLine](docs/interfaces/wrappingrule.md#maxExportNamesPerLine) determines how many names are allowed before wrapping.
+For `export` and `export from` declarations, [maxExportNamesPerLine](../blob/main/docs/interfaces/wrappingrule.md#maxExportNamesPerLine) determines how many names are allowed before wrapping.
 
 For example, if you set:
 
@@ -106,7 +106,7 @@ export {
 
 ### maxNamesPerWrappedLine
 
-If an import/export declaration is wrapped, [maxNamesPerWrappedLine](docs/interfaces/wrappingrule.md#maxNamesPerWrappedLine) decides how many names per line.
+If an import/export declaration is wrapped, [maxNamesPerWrappedLine](../blob/main/docs/interfaces/wrappingrule.md#maxNamesPerWrappedLine) decides how many names per line.
 
 For example, if you set:
 
