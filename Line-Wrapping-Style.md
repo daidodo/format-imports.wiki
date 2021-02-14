@@ -1,1 +1,143 @@
-TODO.
+# Line Wrapping Style <!-- omit in toc -->
+
+## Table of Content <!-- omit in toc -->
+
+- [Introduction](#introduction)
+- [maxLineLength](#maxlinelength)
+- [wrappingStyle](#wrappingstyle)
+  - [maxBindingNamesPerLine](#maxbindingnamesperline)
+  - [maxDefaultAndBindingNamesPerLine](#maxdefaultandbindingnamesperline)
+  - [maxExportNamesPerLine](#maxexportnamesperline)
+  - [maxNamesPerWrappedLine](#maxnamesperwrappedline)
+- [Prettier Compatibility](#prettier-compatibility)
+
+## Introduction
+
+You can determine when and how an import/export declaration is wrapped.
+
+There are a few factors might trigger line wrapping for an import/export declaration:
+
+- Line length, including comments.
+- Number of names in the declaration.
+  - Imports and exports are treated differently.
+
+When a declaration is wrapped, the number of names per line is also customizable.
+
+## maxLineLength
+
+If a declaration exceeds [maxLineLength](docs/interfaces/configuration.md#maxLineLength) (when it's non-zero), it might be wrapped.
+
+Exceptions are if there is no feasible way to wrap the line, e.g.:
+
+```ts
+import 'a-veeeeeeeeeery-looooooooooooooong-line';
+```
+
+## wrappingStyle
+
+[wrappingStyle](docs/interfaces/configuration.md#wrappingStyle) defines numbers of names triggering the line wrapping for imports and exports.
+
+### maxBindingNamesPerLine
+
+For a declaration importing only _binding names_, [maxBindingNamesPerLine](docs/interfaces/wrappingrule.md#maxBindingNamesPerLine) determines how many names are allowed before wrapping.
+
+For example, if you set:
+
+```json
+"maxBindingNamesPerLine": 2,
+```
+
+then
+
+```typescript
+import { A } from 'a';    // No wrap as there is 1 name
+import { B, C } from 'b'; // No wrap as there are 2 names
+
+import {
+  D,
+  E,
+  F,
+} from 'c';   // Wrapped as there are more than 2 names
+```
+
+### maxDefaultAndBindingNamesPerLine
+
+For a declaration importing _default_ and _binding names_, [maxDefaultAndBindingNamesPerLine](docs/interfaces/wrappingrule.md#maxDefaultAndBindingNamesPerLine) determines how many names are allowed before wrapping.
+
+For example, if you set:
+
+```json
+"maxDefaultAndBindingNamesPerLine": 2,
+```
+
+then
+
+```typescript
+import A from 'a';        // No wrap as there is 1 name
+import B, { C } from 'b'; // No wrap as there are 2 names
+
+import D, {
+  E,
+  F,
+} from 'c'; // Wrapped as there are more than 2 names
+```
+
+### maxExportNamesPerLine
+
+For `export` and `export from` declarations, [maxExportNamesPerLine](docs/interfaces/wrappingrule.md#maxExportNamesPerLine) determines how many names are allowed before wrapping.
+
+For example, if you set:
+
+```json
+"maxExportNamesPerLine": 2,
+```
+
+then
+
+```typescript
+export { A };             // No wrap as there is 1 name
+export { B, C } from 'b'; // No wrap as there are 2 names
+export {
+  D,
+  E,
+  F,
+} from 'c'; // Wrapped as there are more than 2 names
+```
+
+### maxNamesPerWrappedLine
+
+If an import/export declaration is wrapped, [maxNamesPerWrappedLine](docs/interfaces/wrappingrule.md#maxNamesPerWrappedLine) decides how many names per line.
+
+For example, if you set:
+
+```json
+"maxNamesPerWrappedLine": 2,
+```
+
+then
+
+```typescript
+import {
+  A, B,
+  C, D,
+  E,
+} from 'a'; // There are 2 names at most per wrapped line
+
+export {
+  A, B,
+  C, D,
+  E,
+};          // There are 2 names at most per wrapped line
+```
+
+## Prettier Compatibility
+
+[Prettier](https://prettier.io) is a code formatter widely used in JS/TS projects, but has a much simpler (and non-customizable) line wrapping style. (See [its doc](https://prettier.io/docs/en/rationale.html#imports) and [this issue](https://github.com/daidodo/tsimportsorter/issues/39#issuecomment-778470383))
+
+To be compatible with Prettier, this package introduced a preset wrapping style:
+
+```json
+"wrappingStyle": "prettier"
+```
+
+It could be useful when, e.g., you are using `prettier --check` in your CI/CD process.
