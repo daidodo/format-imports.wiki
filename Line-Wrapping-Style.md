@@ -13,8 +13,6 @@
 
 ## Introduction
 
-You can determine when and how an import/export declaration is wrapped.
-
 There are a few factors might trigger line wrapping for an import/export declaration:
 
 - Line length, including comments.
@@ -22,6 +20,8 @@ There are a few factors might trigger line wrapping for an import/export declara
   - Imports and exports are treated differently.
 
 When a declaration is wrapped, the number of names per line is also customizable.
+
+There is also a preset style compatible with [Prettier](https://prettier.io) for ease of use.
 
 ## maxLineLength
 
