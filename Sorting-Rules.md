@@ -45,7 +45,7 @@ You can define global sorting rules for all groups and exports in `sortRules`:
 }
 ```
 
-And you can define sorting rules for a specific group in `groupRules`:
+And you can define sorting rules for a group in `groupRules`:
 
 ```json
 "groupRules": [
@@ -58,6 +58,8 @@ And you can define sorting rules for a specific group in `groupRules`:
   }
 ]
 ```
+
+Both `sorRules` and `groupRules.sort` can be `"none"` which will disable sorting globally/locally.
 
 ## Sorting Rule
 
