@@ -8,6 +8,7 @@ You can sort imports into different groups separated by empty lines (configurabl
 - [Grouping Rule](#grouping-rule)
   - [flags](#flags)
   - [regex](#regex)
+  - [importType](#importtype)
   - [sortImportsBy](#sortimportsby)
   - [sort](#sort)
   - [subGroups](#subgroups)
@@ -68,6 +69,18 @@ Can be any string or `undefined`.
 This is the regular expression pattern to match import paths to determine if an import falls into this group.
 
 It can be `undefined` if you don't want to repeat all patterns already defined in `subGroups`, i.e. imports matching one of `subGroups` will fall into this group automatically.
+
+### importType
+
+Can be a boolean or `undefined`.
+
+This value decides whether the group accepts `import` or `import type` declarations.
+
+If it's _true_, the group accepts only `import type` declarations.
+
+If it's _false_, the group accepts only `import` declarations.
+
+If it's `undefined`, the group accepts both.
 
 ### sortImportsBy
 
