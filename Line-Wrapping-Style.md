@@ -132,7 +132,7 @@ export {
 
 ## Prettier Compatibility
 
-[Prettier](https://prettier.io) is a code formatter widely used in JS/TS projects, but has a much simpler (and non-customizable) line wrapping style. (See [its doc](https://prettier.io/docs/en/rationale.html#imports) and [this discussion](https://github.com/daidodo/tsimportsorter/issues/39#issuecomment-778470383))
+[Prettier](https://prettier.io) is a code formatter widely used in JS/TS projects, but has a much simpler (and non-customizable) line wrapping style. (See [its doc](https://prettier.io/docs/en/rationale.html#imports) and [this discussion](https://github.com/daidodo/format-imports-vscode/issues/39#issuecomment-778470383))
 
 To be compatible with Prettier, this package introduced a preset wrapping style:
 
