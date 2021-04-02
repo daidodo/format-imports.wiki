@@ -9,6 +9,7 @@
   - [maxDefaultAndBindingNamesPerLine](#maxdefaultandbindingnamesperline)
   - [maxExportNamesPerLine](#maxexportnamesperline)
   - [maxNamesPerWrappedLine](#maxnamesperwrappedline)
+  - [ignoreComments](#ignorecomments)
 - [Prettier Compatibility](#prettier-compatibility)
 
 ## Introduction
@@ -129,6 +130,10 @@ export {
   E,
 };          // There are 2 names at most per wrapped line
 ```
+
+### ignoreComments
+
+Whether to skip trailing comments when calculating line length against [maxLineLength](../blob/main/docs/interfaces/configuration.md#maxLineLength). This is to mimic the behavior of some tools ignoring trailing comments, e.g. Prettier and ESlint [max-len](https://eslint.org/docs/rules/max-len#ignorecomments).
 
 ## Prettier Compatibility
 
