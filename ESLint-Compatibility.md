@@ -20,6 +20,7 @@ When formatting a source file, [formatSourceFromFile](../blob/main/docs/README.m
 Currently, the supported rules are:
 
 - [sort-imports](https://eslint.org/docs/rules/sort-imports)
+- [max-len](https://eslint.org/docs/rules/max-len)
 - [import/newline-after-import](https://github.com/benmosher/eslint-plugin-import/blob/master/docs/rules/newline-after-import.md)
 - [import/no-useless-path-segments](https://github.com/benmosher/eslint-plugin-import/blob/master/docs/rules/no-useless-path-segments.md)
 
