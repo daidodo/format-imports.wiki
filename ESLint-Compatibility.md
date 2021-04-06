@@ -8,6 +8,7 @@
   - [`allowSeparatedGroups` and `memberSyntaxSortOrder`](#allowseparatedgroups-and-membersyntaxsortorder)
     - [`memberSyntaxSortOrder` Translation](#membersyntaxsortorder-translation)
   - [`ignoreCase`](#ignorecase)
+- [max-len](#max-len)
 - [import/newline-after-import](#importnewline-after-import)
 - [import/no-useless-path-segments](#importno-useless-path-segments)
 - [Limitations](#limitations)
@@ -199,6 +200,21 @@ import { A, _, a } from "x";
 // "sort-imports": ["warn", { "ignoreCase": true }]
 import { _, a, A } from "x";
 ```
+
+## max-len
+
+[Rule details](https://eslint.org/docs/rules/max-len)
+
+> This rule enforces a maximum line length to increase code readability and maintainability.
+
+If on, this rule affects the following options from [Configuration](../blob/main/docs/interfaces/configuration.md):
+
+- `maxLineLength` will be set to [code](https://eslint.org/docs/rules/max-len#code) (default _80_).
+- `tabSize` will be set to [tabWidth](https://eslint.org/docs/rules/max-len#tabwidth) (default _4_).
+- `wrappingStyle.ignoreComments` will be _true_ if either [ignoreComments](https://eslint.org/docs/rules/max-len#ignorecomments) or [ignoreTrailingComments](https://eslint.org/docs/rules/max-len#ignoretrailingcomments) is _true_ (Both default to _false_).
+  - Except when `wrappingStyle` is _prettier_, in which case [ignoreComments](https://eslint.org/docs/rules/max-len#ignorecomments) and [ignoreTrailingComments](https://eslint.org/docs/rules/max-len#ignoretrailingcomments) will be both ignored.
+
+Other fields from the rule are ignored.
 
 ## import/newline-after-import
 
