@@ -9,6 +9,7 @@
     - [`memberSyntaxSortOrder` Translation](#membersyntaxsortorder-translation)
   - [`ignoreCase`](#ignorecase)
 - [max-len](#max-len)
+- [indent](#indent)
 - [import/newline-after-import](#importnewline-after-import)
 - [import/no-useless-path-segments](#importno-useless-path-segments)
 - [Limitations](#limitations)
@@ -211,11 +212,24 @@ import { _, a, A } from "x";
 If on, this rule affects the following options from [Configuration](../blob/main/docs/interfaces/configuration.md):
 
 - `maxLineLength` will be set to [code](https://eslint.org/docs/rules/max-len#code) (default _80_).
-- `tabSize` will be set to [tabWidth](https://eslint.org/docs/rules/max-len#tabwidth) (default _4_).
 - `wrappingStyle.ignoreComments` will be _true_ if either [ignoreComments](https://eslint.org/docs/rules/max-len#ignorecomments) or [ignoreTrailingComments](https://eslint.org/docs/rules/max-len#ignoretrailingcomments) is _true_ (Both default to _false_).
   - Except when `wrappingStyle` is _prettier_, in which case [ignoreComments](https://eslint.org/docs/rules/max-len#ignorecomments) and [ignoreTrailingComments](https://eslint.org/docs/rules/max-len#ignoretrailingcomments) will be both ignored.
 
+In addition, [tabWidth](https://eslint.org/docs/rules/max-len#tabwidth) (default _4_) will be considered when calculating line length if `tabType` in [Configuration](../blob/main/docs/interfaces/configuration.md) is _tab_.
+
 Other fields from the rule are ignored.
+
+## indent
+
+[Rule details](https://eslint.org/docs/rules/indent)
+
+> This rule enforces a consistent indentation style.
+
+If enabled, the 2nd option (_"tab"_ or a number) will impact `tabType` and `tabSize` in [Configuration](../blob/main/docs/interfaces/configuration.md).
+
+The 3rd option is ignored even though there is an [ImportDeclaration](https://eslint.org/docs/rules/indent#importdeclaration) field inside, because the use cases that it's not the default (1) are too rare.
+
+[@typescript-eslint/indent](https://github.com/typescript-eslint/typescript-eslint/blob/master/packages/eslint-plugin/docs/rules/indent.md) is also supported in the same way. And it will win if both are enabled.
 
 ## import/newline-after-import
 
