@@ -16,7 +16,7 @@
 
 There are a few factors might trigger line wrapping for an import/export declaration:
 
-- Line length, including comments.
+- Line length, ex/including comments.
 - Number of names in the declaration.
   - Imports and exports are treated differently.
 
