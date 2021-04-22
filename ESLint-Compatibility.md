@@ -22,6 +22,7 @@ Currently, the supported rules are:
 
 - [sort-imports](https://eslint.org/docs/rules/sort-imports)
 - [max-len](https://eslint.org/docs/rules/max-len)
+- [indent](https://eslint.org/docs/rules/indent) and [@typescript-eslint/indent](https://github.com/typescript-eslint/typescript-eslint/blob/master/packages/eslint-plugin/docs/rules/indent.md)
 - [import/newline-after-import](https://github.com/benmosher/eslint-plugin-import/blob/master/docs/rules/newline-after-import.md)
 - [import/no-useless-path-segments](https://github.com/benmosher/eslint-plugin-import/blob/master/docs/rules/no-useless-path-segments.md)
 
