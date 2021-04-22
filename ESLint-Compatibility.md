@@ -26,7 +26,7 @@ Currently, the supported rules are:
 - [import/newline-after-import](https://github.com/benmosher/eslint-plugin-import/blob/master/docs/rules/newline-after-import.md)
 - [import/no-useless-path-segments](https://github.com/benmosher/eslint-plugin-import/blob/master/docs/rules/no-useless-path-segments.md)
 
-For it to work, you need to ensure that:
+For them to work, you need to ensure that:
 
 - ESLint is installed and properly configured.
 - The file to format is not ignored/excluded by ESLint or the base [Configuration](../blob/main/docs/interfaces/configuration.md) provided in parameters.
