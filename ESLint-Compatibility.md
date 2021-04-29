@@ -12,6 +12,7 @@
 - [indent](#indent)
 - [import/newline-after-import](#importnewline-after-import)
 - [import/no-useless-path-segments](#importno-useless-path-segments)
+- [Ignore Rules](#ignore-rules)
 - [Limitations](#limitations)
 
 ## Introduction
@@ -308,6 +309,30 @@ import { C } from "./c";
 _Notes_:
 
 - _CommonJS imports are NOT supported regardless of [commonjs](https://github.com/benmosher/eslint-plugin-import/blob/master/docs/rules/no-useless-path-segments.md#commonjs) option._
+
+## Ignore Rules
+
+Sometimes you may want to ignore some or all ESLint rules. You can achieve that via [ignoreESLintRules](../blob/main/docs/interfaces/configuration.md#ignoreESLintRules). It accepts one or more regular expresses and matches rule names against them.
+
+For example, to ignore all ESLint rules:
+
+_import_sorter.json:_
+
+```json
+{
+  "ignoreESLintRules": ".*"
+}
+```
+
+Or to ignore [indent](https://eslint.org/docs/rules/indent)/[@typescript-eslint/indent](https://github.com/typescript-eslint/typescript-eslint/blob/master/packages/eslint-plugin/docs/rules/indent.md) and [sort-imports](https://eslint.org/docs/rules/sort-imports) rules:
+
+_import_sorter.json:_
+
+```json
+{
+  "ignoreESLintRules": ["indent$", "^sort-imports$"]
+}
+```
 
 ## Limitations
 
