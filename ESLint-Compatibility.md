@@ -10,6 +10,7 @@
   - [`ignoreCase`](#ignorecase)
 - [max-len](#max-len)
 - [indent](#indent)
+- [eol-last](#eol-last)
 - [import/newline-after-import](#importnewline-after-import)
 - [import/no-useless-path-segments](#importno-useless-path-segments)
 - [Ignore Rules](#ignore-rules)
@@ -232,6 +233,21 @@ If enabled, the 2nd option (_"tab"_ or a number) will impact `tabType` and `tabS
 The 3rd option is ignored even though there is an [ImportDeclaration](https://eslint.org/docs/rules/indent#importdeclaration) field inside, because the use cases that it's not the default (1) are too rare.
 
 [@typescript-eslint/indent](https://github.com/typescript-eslint/typescript-eslint/blob/master/packages/eslint-plugin/docs/rules/indent.md) is also supported in the same way. And it will win if both are enabled.
+
+## eol-last
+
+[Rule details](https://eslint.org/docs/rules/eol-last)
+
+> This rule enforces at least one newline (or absence thereof) at the end of non-empty files.
+
+When the rule is enabled, `insertFinalNewline` from [Configuration](../blob/main/docs/interfaces/configuration.md) will be overridden:
+
+- When the option is `"never"`, `insertFinalNewline` will be _false_.
+- Otherwise, `insertFinalNewline` will be _true_.
+
+_Notes:_
+
+- `"unix"`, `"windows"` and `"always"` options are indistinguishable.
 
 ## import/newline-after-import
 
