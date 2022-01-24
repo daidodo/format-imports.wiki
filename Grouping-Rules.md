@@ -286,13 +286,13 @@ _Note: A sub-group inherits `flags` from its parent if `flags` is `undefined`._
 
 ### Ex. 1: All in one group
 
-```json
+```js
 "groupRules": []  // or null
 ```
 
 ### Ex. 2: Custom groups
 
-```json
+```js
 "groupRules": ["^a", "^b"]
 ```
 
