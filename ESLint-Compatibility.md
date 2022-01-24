@@ -11,6 +11,7 @@
 - [max-len](#max-len)
 - [indent](#indent)
 - [eol-last](#eol-last)
+- [semi](#semi)
 - [import/newline-after-import](#importnewline-after-import)
 - [import/no-useless-path-segments](#importno-useless-path-segments)
 - [Ignore Rules](#ignore-rules)
@@ -18,7 +19,7 @@
 
 ## Introduction
 
-When formatting a source file, [formatSourceFromFile](../blob/main/docs/README.md#formatsourcefromfile) will try to search for [ESLint config](https://eslint.org/docs/user-guide/configuring/) and automatically adjust the result to follow the rules. This is done by translating relevant rules and merging them into the base [Configuration](../blob/main/docs/interfaces/configuration.md) provided in parameters.
+When formatting a source file, [formatSourceFromFile](../blob/main/docs/README.md#formatsourcefromfile) will try to search for [ESLint config](https://eslint.org/docs/user-guide/configuring/) and automatically adjust the result to follow the rules. This is done by translating relevant rules and merging them into the base [Configuration](../blob/main/docs/interfaces/Configuration.md) provided in parameters.
 
 Currently, the supported rules are:
 
@@ -31,14 +32,14 @@ Currently, the supported rules are:
 For them to work, you need to ensure that:
 
 - ESLint is installed and properly configured.
-- The file to format is not ignored/excluded by ESLint or the base [Configuration](../blob/main/docs/interfaces/configuration.md) provided in parameters.
+- The file to format is not ignored/excluded by ESLint or the base [Configuration](../blob/main/docs/interfaces/Configuration.md) provided in parameters.
 - The ESLint rules are in effect, i.e. either `"warn"` or `"error"` level.
 
 _Note: It's ok that ESLint is not found so this feature is off without any impact._
 
-The ESLint rules might conflict with the base [Configuration](../blob/main/docs/interfaces/configuration.md). In this case, ESLint rules will win to avoid lint errors.
+The ESLint rules might conflict with the base [Configuration](../blob/main/docs/interfaces/Configuration.md). In this case, ESLint rules will win to avoid lint errors.
 
-Here is how ESLint rule options are translated and merged to [Configuration](../blob/main/docs/interfaces/configuration.md).
+Here is how ESLint rule options are translated and merged to [Configuration](../blob/main/docs/interfaces/Configuration.md).
 
 ## sort-imports
 
@@ -48,15 +49,15 @@ Here is how ESLint rule options are translated and merged to [Configuration](../
 
 ### `ignoreDeclarationSort` and `ignoreMemberSort`
 
-If `ignoreDeclarationSort` is `false`, imports will be grouped and sorted based on `allowSeparatedGroups` and `memberSyntaxSortOrder` options. The groups and sub-groups from the base [Configuration](../blob/main/docs/interfaces/configuration.md) might be disregarded in some situations as described in the next section.
+If `ignoreDeclarationSort` is `false`, imports will be grouped and sorted based on `allowSeparatedGroups` and `memberSyntaxSortOrder` options. The groups and sub-groups from the base [Configuration](../blob/main/docs/interfaces/Configuration.md) might be disregarded in some situations as described in the next section.
 
-If either `ignoreMemberSort` or `ignoreDeclarationSort` is `false`, binding names within an import will be sorted complying to ESLint and based on `ignoreCase`, which means the global `sortRules.names` and all groups' `sort.names` from the base [Configuration](../blob/main/docs/interfaces/configuration.md) will be disregarded.
+If either `ignoreMemberSort` or `ignoreDeclarationSort` is `false`, binding names within an import will be sorted complying to ESLint and based on `ignoreCase`, which means the global `sortRules.names` and all groups' `sort.names` from the base [Configuration](../blob/main/docs/interfaces/Configuration.md) will be disregarded.
 
-If both `ignoreMemberSort` and `ignoreDeclarationSort` are `true`, no changes to the base [Configuration](../blob/main/docs/interfaces/configuration.md).
+If both `ignoreMemberSort` and `ignoreDeclarationSort` are `true`, no changes to the base [Configuration](../blob/main/docs/interfaces/Configuration.md).
 
 ### `allowSeparatedGroups` and `memberSyntaxSortOrder`
 
-If `allowSeparatedGroups` is `false`, all imports will be grouped by `memberSyntaxSortOrder` instead of `groupRules` from the base [Configuration](../blob/main/docs/interfaces/configuration.md), and then sorted by the first binding names or alias regardless of `sortImportsBy` from the base [Configuration](../blob/main/docs/interfaces/configuration.md).
+If `allowSeparatedGroups` is `false`, all imports will be grouped by `memberSyntaxSortOrder` instead of `groupRules` from the base [Configuration](../blob/main/docs/interfaces/Configuration.md), and then sorted by the first binding names or alias regardless of `sortImportsBy` from the base [Configuration](../blob/main/docs/interfaces/Configuration.md).
 
 For example,
 
@@ -108,7 +109,7 @@ import { D, E } from "b";
 import A from "a";
 ```
 
-If `allowSeparatedGroups` is `true`, imports will still be grouped by `groupRules` from the base [Configuration](../blob/main/docs/interfaces/configuration.md), but sub-grouped by `memberSyntaxSortOrder` instead of `subGroups` , and then sorted by the first binding names or alias regardless of `sortImportsBy` from the base [Configuration](../blob/main/docs/interfaces/configuration.md).
+If `allowSeparatedGroups` is `true`, imports will still be grouped by `groupRules` from the base [Configuration](../blob/main/docs/interfaces/Configuration.md), but sub-grouped by `memberSyntaxSortOrder` instead of `subGroups` , and then sorted by the first binding names or alias regardless of `sortImportsBy` from the base [Configuration](../blob/main/docs/interfaces/Configuration.md).
 
 For example,
 
@@ -212,13 +213,13 @@ import { _, a, A } from "x";
 
 > This rule enforces a maximum line length to increase code readability and maintainability.
 
-If on, this rule affects the following options from [Configuration](../blob/main/docs/interfaces/configuration.md):
+If on, this rule affects the following options from [Configuration](../blob/main/docs/interfaces/Configuration.md):
 
 - `maxLineLength` will be set to [code](https://eslint.org/docs/rules/max-len#code) (default _80_).
 - `wrappingStyle.ignoreComments` will be _true_ if either [ignoreComments](https://eslint.org/docs/rules/max-len#ignorecomments) or [ignoreTrailingComments](https://eslint.org/docs/rules/max-len#ignoretrailingcomments) is _true_ (Both default to _false_).
   - Except when `wrappingStyle` is _prettier_, in which case [ignoreComments](https://eslint.org/docs/rules/max-len#ignorecomments) and [ignoreTrailingComments](https://eslint.org/docs/rules/max-len#ignoretrailingcomments) will be both ignored.
 
-In addition, [tabWidth](https://eslint.org/docs/rules/max-len#tabwidth) (default _4_) will be considered when calculating line length if `tabType` in [Configuration](../blob/main/docs/interfaces/configuration.md) is _tab_.
+In addition, [tabWidth](https://eslint.org/docs/rules/max-len#tabwidth) (default _4_) will be considered when calculating line length if `tabType` in [Configuration](../blob/main/docs/interfaces/Configuration.md) is _tab_.
 
 Other fields from the rule are ignored.
 
@@ -228,7 +229,7 @@ Other fields from the rule are ignored.
 
 > This rule enforces a consistent indentation style.
 
-If enabled, the 2nd option (_"tab"_ or a number) will impact `tabType` and `tabSize` in [Configuration](../blob/main/docs/interfaces/configuration.md).
+If enabled, the 2nd option (_"tab"_ or a number) will impact `tabType` and `tabSize` in [Configuration](../blob/main/docs/interfaces/Configuration.md).
 
 The 3rd option is ignored even though there is an [ImportDeclaration](https://eslint.org/docs/rules/indent#importdeclaration) field inside, because the use cases that it's not the default (1) are too rare.
 
@@ -240,7 +241,7 @@ The 3rd option is ignored even though there is an [ImportDeclaration](https://es
 
 > This rule enforces at least one newline (or absence thereof) at the end of non-empty files.
 
-When the rule is enabled, `insertFinalNewline` from [Configuration](../blob/main/docs/interfaces/configuration.md) will be overridden:
+When the rule is enabled, `insertFinalNewline` from [Configuration](../blob/main/docs/interfaces/Configuration.md) will be overridden:
 
 - When the option is `"never"`, `insertFinalNewline` will be _false_.
 - Otherwise, `insertFinalNewline` will be _true_.
@@ -249,13 +250,28 @@ _Notes:_
 
 - `"unix"`, `"windows"` and `"always"` options are indistinguishable.
 
+## semi
+
+[Rule details](https://eslint.org/docs/rules/semi)
+
+> This rule enforces consistent use of semicolons.
+
+When the rule is enabled, `hasSemicolon` from [Configuration](../blob/main/docs/interfaces/Configuration.md#hassemicolon) will be overridden:
+
+- When the option is `"always"`, `hasSemicolon` will be _true_.
+- Otherwise, `hasSemicolon` will be _false_.
+
+_Notes:_
+
+- The object option is ignored.
+
 ## import/newline-after-import
 
 [Rule details](https://github.com/benmosher/eslint-plugin-import/blob/master/docs/rules/newline-after-import.md):
 
 > Enforces having one or more empty lines after the last top-level import statement or require call.
 
-If enabled, the number of empty lines after the last import declaration will be defined by its `count` option instead of `emptyLinesAfterAllImports` from the base [Configuration](../blob/main/docs/interfaces/configuration.md).
+If enabled, the number of empty lines after the last import declaration will be defined by its `count` option instead of `emptyLinesAfterAllImports` from the base [Configuration](../blob/main/docs/interfaces/Configuration.md).
 
 For example,
 
@@ -287,9 +303,9 @@ const a = new A();
 
 > Use this rule to prevent unnecessary path segments in import and require statements.
 
-When enabled, useless ending slash (`/`) will be removed when normalizing import and export paths, regardless of `removeLastSlashInPath` from the base [Configuration](../blob/main/docs/interfaces/configuration.md).
+When enabled, useless ending slash (`/`) will be removed when normalizing import and export paths, regardless of `removeLastSlashInPath` from the base [Configuration](../blob/main/docs/interfaces/Configuration.md).
 
-If [noUselessIndex](https://github.com/benmosher/eslint-plugin-import/blob/master/docs/rules/no-useless-path-segments.md#nouselessindex) is set to `true`, useless ending `index` (and `index.js[x]/ts[x]`) will also be removed, regardless of `removeLastIndexInPath` from the base [Configuration](../blob/main/docs/interfaces/configuration.md).
+If [noUselessIndex](https://github.com/benmosher/eslint-plugin-import/blob/master/docs/rules/no-useless-path-segments.md#nouselessindex) is set to `true`, useless ending `index` (and `index.js[x]/ts[x]`) will also be removed, regardless of `removeLastIndexInPath` from the base [Configuration](../blob/main/docs/interfaces/Configuration.md).
 
 For example:
 
@@ -328,7 +344,7 @@ _Notes_:
 
 ## Ignore Rules
 
-Sometimes you may want to ignore some or all ESLint rules. You can achieve that via [ignoreESLintRules](../blob/main/docs/interfaces/configuration.md#ignoreESLintRules). It accepts one or more regular expresses and matches rule names against them.
+Sometimes you may want to ignore some or all ESLint rules. You can achieve that via [ignoreESLintRules](../blob/main/docs/interfaces/Configuration.md#ignoreESLintRules). It accepts one or more regular expresses and matches rule names against them.
 
 For example, to ignore all ESLint rules:
 
@@ -340,7 +356,7 @@ _import_sorter.json:_
 }
 ```
 
-Or to ignore [indent](https://eslint.org/docs/rules/indent)/[@typescript-eslint/indent](https://github.com/typescript-eslint/typescript-eslint/blob/master/packages/eslint-plugin/docs/rules/indent.md) and [sort-imports](https://eslint.org/docs/rules/sort-imports) rules:
+Or to ignore [indent](https://eslint.org/docs/rules/indent), [@typescript-eslint/indent](https://github.com/typescript-eslint/typescript-eslint/blob/master/packages/eslint-plugin/docs/rules/indent.md) and [sort-imports](https://eslint.org/docs/rules/sort-imports) rules:
 
 _import_sorter.json:_
 
