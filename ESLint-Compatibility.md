@@ -12,6 +12,7 @@
 - [indent](#indent)
 - [eol-last](#eol-last)
 - [semi](#semi)
+- [comma-dangle](#comma-dangle)
 - [import/newline-after-import](#importnewline-after-import)
 - [import/no-useless-path-segments](#importno-useless-path-segments)
 - [Ignore Rules](#ignore-rules)
@@ -264,6 +265,26 @@ When the rule is enabled, `hasSemicolon` from [Configuration](../blob/main/docs/
 _Notes:_
 
 - The object option is ignored.
+
+## comma-dangle
+
+[Rule details](https://eslint.org/docs/rules/comma-dangle)
+
+> This rule enforces consistent use of trailing commas in object and array literals.
+
+When the rule is enabled, `trailingComma` from [Configuration](../blob/main/docs/interfaces/Configuration.md#trailingComma) will be overridden:
+
+- When the option is `"never"`, `trailingComma` will be _none_.
+- When the option is `"always"`, `trailingComma` will be _always_.
+- When the option is `"always-multiline"`, `"only-multiline"` or `"ignore"`, `trailingComma` will be _multiLine_.
+- When the option is an object, only `imports` is considered:
+  - When `imports` is `"never"`, `trailingComma` will be _none_.
+  - When `imports` is `"always"`, `trailingComma` will be _always_.
+  - When `imports` is `"always-multiline"`, `"only-multiline"` or `"ignore"`, `trailingComma` will be _multiLine_.
+
+_Notes:_
+
+- `exports` in the object option is ignored.
 
 ## import/newline-after-import
 
