@@ -27,6 +27,8 @@ Currently, the supported rules are:
 - [sort-imports](https://eslint.org/docs/rules/sort-imports)
 - [max-len](https://eslint.org/docs/rules/max-len)
 - [indent](https://eslint.org/docs/rules/indent) and [@typescript-eslint/indent](https://github.com/typescript-eslint/typescript-eslint/blob/master/packages/eslint-plugin/docs/rules/indent.md)
+- [semi](https://eslint.org/docs/rules/semi) and [@typescript-eslint/semi](https://github.com/typescript-eslint/typescript-eslint/blob/main/packages/eslint-plugin/docs/rules/semi.md)
+- [comma-dangle](https://eslint.org/docs/rules/comma-dangle) and [@typescript-eslint/comma-dangle](https://github.com/typescript-eslint/typescript-eslint/blob/main/packages/eslint-plugin/docs/rules/comma-dangle.md)
 - [import/newline-after-import](https://github.com/benmosher/eslint-plugin-import/blob/master/docs/rules/newline-after-import.md)
 - [import/no-useless-path-segments](https://github.com/benmosher/eslint-plugin-import/blob/master/docs/rules/no-useless-path-segments.md)
 
@@ -262,6 +264,8 @@ When the rule is enabled, `hasSemicolon` from [Configuration](../blob/main/docs/
 - When the option is `"always"`, `hasSemicolon` will be _true_.
 - Otherwise, `hasSemicolon` will be _false_.
 
+[@typescript-eslint/semi](https://github.com/typescript-eslint/typescript-eslint/blob/main/packages/eslint-plugin/docs/rules/semi.md) is also supported in the same way. And it will win if both are enabled.
+
 _Notes:_
 
 - The object option is ignored.
@@ -282,9 +286,11 @@ When the rule is enabled, `trailingComma` from [Configuration](../blob/main/docs
   - When `imports` is `"always"`, `trailingComma` will be _always_.
   - When `imports` is `"always-multiline"`, `"only-multiline"` or `"ignore"`, `trailingComma` will be _multiLine_.
 
+[@typescript-eslint/comma-dangle](https://github.com/typescript-eslint/typescript-eslint/blob/main/packages/eslint-plugin/docs/rules/comma-dangle.md) is also supported in the same way. And it will win if both are enabled.
+
 _Notes:_
 
-- `exports` in the object option is ignored.
+- `exports` in the option object is ignored.
 
 ## import/newline-after-import
 
