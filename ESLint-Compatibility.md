@@ -13,6 +13,7 @@
 - [eol-last](#eol-last)
 - [semi](#semi)
 - [comma-dangle](#comma-dangle)
+- [object-curly-spacing](#object-curly-spacing)
 - [import/newline-after-import](#importnewline-after-import)
 - [import/no-useless-path-segments](#importno-useless-path-segments)
 - [Ignore Rules](#ignore-rules)
@@ -236,7 +237,7 @@ If enabled, the 2nd option (_"tab"_ or a number) will impact `tabType` and `tabS
 
 The 3rd option is ignored even though there is an [ImportDeclaration](https://eslint.org/docs/rules/indent#importdeclaration) field inside, because the use cases that it's not the default (1) are too rare.
 
-[@typescript-eslint/indent](https://github.com/typescript-eslint/typescript-eslint/blob/master/packages/eslint-plugin/docs/rules/indent.md) is also supported in the same way. And it will win if both are enabled.
+[@typescript-eslint/indent](https://github.com/typescript-eslint/typescript-eslint/blob/master/packages/eslint-plugin/docs/rules/indent.md) is also supported in the same way.
 
 ## eol-last
 
@@ -264,7 +265,7 @@ When the rule is enabled, `hasSemicolon` from [Configuration](../blob/main/docs/
 - When the option is `"always"`, `hasSemicolon` will be _true_.
 - Otherwise, `hasSemicolon` will be _false_.
 
-[@typescript-eslint/semi](https://github.com/typescript-eslint/typescript-eslint/blob/main/packages/eslint-plugin/docs/rules/semi.md) is also supported in the same way. And it will win if both are enabled.
+[@typescript-eslint/semi](https://github.com/typescript-eslint/typescript-eslint/blob/main/packages/eslint-plugin/docs/rules/semi.md) is also supported in the same way.
 
 _Notes:_
 
@@ -286,11 +287,28 @@ When the rule is enabled, `trailingComma` from [Configuration](../blob/main/docs
   - When `imports` is `"always"`, `trailingComma` will be _always_.
   - When `imports` is `"always-multiline"`, `"only-multiline"` or `"ignore"`, `trailingComma` will be _multiLine_.
 
-[@typescript-eslint/comma-dangle](https://github.com/typescript-eslint/typescript-eslint/blob/main/packages/eslint-plugin/docs/rules/comma-dangle.md) is also supported in the same way. And it will win if both are enabled.
+[@typescript-eslint/comma-dangle](https://github.com/typescript-eslint/typescript-eslint/blob/main/packages/eslint-plugin/docs/rules/comma-dangle.md) is also supported in the same way.
 
 _Notes:_
 
 - `exports` in the option object is ignored.
+
+## object-curly-spacing
+
+[Rule details](https://eslint.org/docs/rules/object-curly-spacing)
+
+> Enforces consistent spacing inside braces.
+
+If enabled, `bracketSpacing` from [Configuration](../blob/main/docs/interfaces/Configuration.md#bracketSpacing) will be overridden:
+
+- When the string option is `"never"`, `bracketSpacing` will be _false_.
+- When the string option is `"always"`, `bracketSpacing` will be _true_.
+
+[@typescript-eslint/object-curly-spacing](https://github.com/typescript-eslint/typescript-eslint/blob/main/packages/eslint-plugin/docs/rules/object-curly-spacing.md) is also supported in the same way.
+
+_Notes:_
+
+- The object option is ignored.
 
 ## import/newline-after-import
 
