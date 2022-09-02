@@ -9,6 +9,7 @@ You can sort imports into different groups separated by empty lines (configurabl
   - [flags](#flags)
   - [regex](#regex)
   - [importType](#importtype)
+  - [builtin](#builtin)
   - [sortImportsBy](#sortimportsby)
   - [sort](#sort)
   - [subGroups](#subgroups)
@@ -79,6 +80,18 @@ This value decides whether the group accepts `import` or `import type` declarati
 If it's _true_, the group accepts only `import type` declarations.
 
 If it's _false_, the group accepts only `import` declarations.
+
+If it's `undefined`, the group accepts both.
+
+### builtin
+
+Can be a boolean or `undefined`.
+
+This value decides whether the group accepts NodeJS builtin module imports.
+
+If it's _true_, the group accepts only builtin module imports.
+
+If it's _false_, the group accepts only non-builtin module imports.
 
 If it's `undefined`, the group accepts both.
 
