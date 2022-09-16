@@ -8,7 +8,6 @@ You can customize sorting rules for all imports and exports, or imports within a
 - [Sorting Rule](#sorting-rule)
   - [`"none"`](#none)
   - [Segment](#segment)
-  - [Case Sensitivity](#case-sensitivity)
 - [Some Examples](#some-examples)
   - [`["_", "aA"]`](#_-aa)
   - [`["Aa", "_"]`](#aa-_)
@@ -63,7 +62,7 @@ Both `sorRules` and `groupRules.sort` can be `"none"` which will disable sorting
 
 ## Sorting Rule
 
-A `SortRule` is either `"none"`, or an array of **segment**s.
+A `SortRule` is either `"none"`, or an array of **segment**s defined by [Segment Sort](https://www.npmjs.com/package/segment-sort).
 
 ### `"none"`
 
@@ -73,20 +72,7 @@ If you set `names` to `"none"`, names will not be sorted inside an import/export
 
 ### Segment
 
-A segment is a collection of characters with a sorting rule. Currently, there are 5 predefined segments:
-
-- `"az"`: Lower-case letters (`[a-z]`) sorted alphabetically.
-- `"AZ"`: Upper-case letters(`[A-Z]`) sorted alphabetically.
-- `"aA"`: Both case letters (`[a-zA-Z]`) sorted case-insensitively and lower case first in case of a tie (`'a' < 'A' < 'b' < 'B' < ...`).
-- `"Aa"`: Both case letters (`[a-zA-Z]`) sorted case-insensitively and upper case first in case of a tie (`'A' < 'a' < 'B' < 'b' < ...`).
-- `"_"` - Chars of ASCII from 91 to 96, i.e. `[`, `\`, `]`, `^`, `_`, `` ` ``(backtick), sorted alphabetically.
-
-### Case Sensitivity
-
-The segments used in `sortRules` implicitly decide whether to compare strings case-sensitively or -insensitively:
-
-- `"az"` or `"AZ"`: Compare strings _case-sensitively_;
-- `"aA"` or `"Aa"`: Compare strings _case-insensitively_;
+Please refer to [Segment Sort Algorithm](https://www.npmjs.com/package/segment-sort#algorithm) for details.
 
 ## Some Examples
 
