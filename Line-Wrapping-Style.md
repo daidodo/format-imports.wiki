@@ -34,6 +34,8 @@ Exceptions are if there is no feasible way to wrap the line, e.g.:
 import 'a-veeeeeeeeeery-looooooooooooooong-line';
 ```
 
+If it's 0, there is no limit for the line length.
+
 ## wrappingStyle
 
 [wrappingStyle](../blob/main/docs/interfaces/Configuration.md#wrappingStyle) defines numbers of names triggering the line wrapping for imports and exports.
@@ -61,6 +63,8 @@ import {
 } from 'c';   // Wrapped as there are more than 2 names
 ```
 
+If it's 0, there is no limit.
+
 ### maxDefaultAndBindingNamesPerLine
 
 For a declaration importing _default_ and _binding names_, [maxDefaultAndBindingNamesPerLine](../blob/main/docs/interfaces/WrappingRule.md#maxDefaultAndBindingNamesPerLine) determines how many names are allowed before wrapping.
@@ -82,6 +86,8 @@ import D, {
   F,
 } from 'c'; // Wrapped as there are more than 2 names
 ```
+
+If it's 0, there is no limit.
 
 ### maxExportNamesPerLine
 
@@ -130,6 +136,8 @@ export {
   E,
 };          // There are 2 names at most per wrapped line
 ```
+
+If it's 0, there is no limit.
 
 ### ignoreComments
 
